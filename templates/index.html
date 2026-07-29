@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cardio AI | Heart Disease Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="header">
+
+            <h1>❤️ Cardio AI</h1>
+
+            <h2>Heart Disease Prediction System</h2>
+
+            <p>
+                AI Powered Cardiac Risk Assessment
+            </p>
+
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-group">
+
+                <label>
+                    Patient Age
+                </label>
+
+                <!-- <small>
+                    Enter age between <b>20 and 80 years</b>
+                </small> -->
+
+                <input
+                    type="number"
+                    name="age"
+                    min="20"
+                    max="80"
+                    placeholder="Example : 45"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    Gender
+                </label>
+
+                <!-- <small>
+                    Select the patient's gender
+                </small> -->
+
+                <select name="sex">
+
+                    <option value="1">
+                        Male
+                    </option>
+
+                    <option value="0">
+                        Female
+                    </option>
+
+                </select>
+
+            </div>
+            <div class="input-group">
+
+    <label>
+        Chest Pain Level
+    </label>
+
+    <!-- <small>
+        Select pain severity (0 = None, 1 = Mild, 2 = Moderate, 3 = Severe, 4 = Very Severe)
+    </small> -->
+
+    <select name="cp">
+
+        <option value="0">0 - No Chest Pain</option>
+        <option value="1">1 - Mild</option>
+        <option value="2">2 - Moderate</option>
+        <option value="3">3 - Severe</option>
+        <option value="4">4 - Very Severe</option>
+
+    </select>
+
+</div>
+
+
+<div class="input-group">
+
+    <label>
+        Fasting Blood Sugar
+    </label>
+
+    <!-- <small>
+        Select 1 if blood sugar is greater than 120 mg/dL, otherwise select 0.
+    </small> -->
+
+    <select name="fbs">
+
+        <option value="0">
+            0 - ≤ 120 mg/dL(Normal)
+        </option>
+
+        <option value="1">
+            1 - > 120 mg/dL (High)
+        </option>
+
+    </select>
+
+</div>
+
+
+<div class="input-group">
+
+    <label>
+        Resting Blood Pressure
+    </label>
+
+    <!-- <small>
+        Enter a value between <b>90 and 200 mmHg</b>
+    </small> -->
+
+    <input
+        type="number"
+        name="trestbps"
+        min="90"
+        max="200"
+        placeholder="Example : 90 to 200 mmHg"
+        required>
+
+</div>
+
+
+<div class="input-group">
+
+    <label>
+        Maximum Heart Rate
+    </label>
+
+    <!-- <small>
+        Enter a value between <b>90 and 190 bpm</b>
+    </small> -->
+
+    <input
+        type="number"
+        name="thalach"
+        min="90"
+        max="190"
+        placeholder="Example :90 to 190 bpm"
+        required>
+
+</div>
+<div class="button-group">
+
+    <button type="submit">
+
+        ❤️ Predict Heart Disease
+
+    </button>
+
+</div>
+
+</form>
+
+
+{% if prediction %}
+
+<div class="result-card">
+
+    <h3>Prediction Result</h3>
+
+    <p> {{ prediction | safe }}</p>
+
+</div>
+
+{% endif %}
+
+
+<div class="footer">
+
+    <p>
+        ❤️ Cardio AI | AI Powered Heart Disease Prediction System
+    </p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
